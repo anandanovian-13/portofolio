@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Ananda Novian</title>
+<meta name="claude:search" content="Halaman portofolio pribadi bertema gelap biru dengan kartu identitas gantung, profil, pendidikan, tab proyek, sertifikat dan keahlian, serta kontak.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040a1c;--card:#0b1633;--line:#1f3060;--text:#eef3ff;--mute:#9aa9cc;--blue:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:radial-gradient(#fff5 1px,transparent 1.5px) 0 0/97px 113px,radial-gradient(ellipse at 70% 0,#14295c,var(--bg) 60%) var(--bg);color:var(--text);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+#load{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;font-size:4rem;font-weight:800;z-index:20}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:10;width:max-content;max-width:95%;margin:auto;display:flex;gap:4px;padding:6px;background:#0b1633ee;border:1px solid var(--line);border-radius:99px}
+nav a{color:var(--text);text-decoration:none;font-size:.85rem;padding:5px 12px;border-radius:99px}
+nav a:hover{background:var(--line)}
+section{max-width:960px;margin:auto;padding:56px 20px}
+h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.1;font-weight:800}
+h2{font-size:2rem;text-align:center;margin-bottom:28px}
+p{color:var(--mute)}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:30px;align-items:center}
+.hero>div{flex:1 1 320px}
+.btn{display:inline-block;margin:20px 8px 0 0;padding:10px 20px;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600}
+.btn.main{background:var(--blue);border-color:var(--blue)}
+.hang{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:swing 4s ease-in-out infinite alternate}
+.strap{width:14px;height:80px;background:#1b2440}
+.id{width:230px;padding:16px;border-radius:16px;background:#e9e6da;color:#111a33;text-align:center;box-shadow:0 20px 50px #0008}
+.photo{height:220px;border-radius:8px;background:linear-gradient(#1e3a8a,#3b82f6);display:grid;place-items:center;color:#fff;font-size:4rem;font-weight:800;margin:8px 0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+@keyframes swing{from{rotate:-4deg}to{rotate:4deg}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+button{font:600 .9rem inherit;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+button[aria-selected=true]{background:var(--blue);border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.hang{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="load">0%</div>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
+
+<section id="home" class="hero">
+<div>
+<h1><span style="color:var(--blue)">Welcome to</span><br>My Portfolio</h1>
+<p id="type" style="font-weight:600;color:var(--blue);min-height:1.7em;margin:10px 0"></p>
+<p>Halo, saya Ananda, mahasiswa Universitas Nusa Putra. Di sini saya mengumpulkan proyek dan hal-hal yang sedang saya pelajari.</p>
+<a class="btn main" href="#portfolio">Lihat proyek</a><a class="btn" href="#contact">Hubungi saya</a>
+</div>
+<div><div class="hang"><div class="strap"></div><div class="id"><b>STUDENT</b><div class="photo" id="photo">AN</div><b>Ananda Novian</b><br><small>Universitas Nusa Putra</small></div></div></div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<p style="text-align:center;max-width:60ch;margin:0 auto 24px">Nama saya Ananda Novian Dwi Cahya, mahasiswa kelas TI24 A. Saya tertarik mengubah ide menjadi sesuatu yang bisa dicoba langsung.</p>
+<div class="card"><b>Pendidikan</b><p>Universitas Nusa Putra, kelas TI24 A</p></div>
+</section>
+
+<section id="portfolio">
+<h2>Portfolio</h2>
+<div class="tabs" role="tablist"></div>
+<div class="grid" id="list"></div>
+</section>
+
+<section id="contact">
+<h2>Hubungi saya</h2>
+<div class="grid" id="links"></div>
+</section>
+
+<script>
+// ===== GANTI DATA DI SINI =====
+const FOTO = ""; // isi dengan data:image/... atau nama file foto
+const DATA = {
+  Proyek: [
+    ["Sound level meter", "Arduino Uno dengan sensor suara, LED hijau, kuning, merah, buzzer, dan LCD I2C 16x2."],
+    ["Proyek kedua", "Contoh isian. Ganti dengan proyek Anda."]
+  ],
+  Sertifikat: [["Sertifikat", "Contoh isian. Tambahkan nama dan penerbitnya."]],
+  Keahlian: [["Arduino", "Sensor dan rangkaian dasar"], ["Keahlian lain", "Contoh isian"]]
+};
+const KONTAK = [["Email", "email@contoh.com"], ["Instagram", "@username"], ["GitHub", "username"]];
+// ==============================
+const $ = s => document.querySelector(s);
+const card = ([a, b]) => `<div class="card"><b>${a}</b><p>${b}</p></div>`;
+if (FOTO) $('#photo').innerHTML = `<img src="${FOTO}" alt="Foto Ananda">`;
+Object.keys(DATA).forEach(k => {
+  const b = document.createElement('button');
+  b.textContent = k; b.setAttribute('role', 'tab');
+  b.onclick = () => {
+    document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+    $('#list').innerHTML = DATA[k].map(card).join('');
+  };
+  $('.tabs').append(b);
+});
+$('[role=tab]').click();
+$('#links').innerHTML = KONTAK.map(card).join('');
+let n = 0;
+const t = setInterval(() => {
+  n += 4; $('#load').textContent = n + '%';
+  if (n >= 100) { clearInterval(t); $('#load').remove(); }
+}, 30);
+const teks = "Mahasiswa TI, Universitas Nusa Putra";
+let i = 0;
+setInterval(() => { i = (i + 1) % (teks.length + 20); $('#type').textContent = teks.slice(0, i) + '|'; }, 90);
+</script>
+</body>
+</html>
